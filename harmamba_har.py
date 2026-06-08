@@ -1,15 +1,3 @@
-"""
-HAR Temporal GCN v3 (v12)
-=========================
-在 v11 基礎上：
-  ① patch_size 10→5（節點數 30→60），更細粒度的時序解析度
-  ② 帶權重的邊：時序邊用 exp(-|i-j|) 衰減，相似度邊保留
-  ③ dropout 0.3→0.35，稍微加強正則化
-  ④ 其餘（3層 GCN + Attention Pooling + Label Smoothing）維持 v11
-
-安裝：pip install lightgbm xgboost scikit-learn pandas numpy scipy aeon torch
-"""
-
 import os, glob, warnings, sys
 import numpy as np
 import pandas as pd
@@ -29,7 +17,7 @@ from torch.utils.data import Dataset, DataLoader
 warnings.filterwarnings("ignore")
 
 # ─────────────────────────────────────────────
-# LOGGING 設定 (將 print 輸出同時導向終端機與 log.txt)
+# LOGGING 設定
 # ─────────────────────────────────────────────
 class Logger(object):
     def __init__(self, filename="log.txt"):
