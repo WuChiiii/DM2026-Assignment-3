@@ -1,0 +1,191 @@
+============================================================
+Loading data ...
+============================================================
+  Train samples: 10855
+  Hand-crafted feature dim: 363
+
+Building MiniRocket features ...
+    MiniRocket PCA explained variance: 89.4%
+
+============================================================
+A1: MiniRocket Ablation
+    [A1-a] LGBM + Hand-crafted features only (no MiniRocket)
+============================================================
+    Fold 1  F1 = 0.7469
+    Fold 2  F1 = 0.7423
+    Fold 3  F1 = 0.7453
+    Fold 4  F1 = 0.7597
+    Fold 5  F1 = 0.7470
+    LGBM OOF F1 = 0.7491
+  >> RESULT  [A1_MiniRocket]  w/o MiniRocket  OOF F1 = 0.7491  feat_dim=363
+
+============================================================
+A1: MiniRocket Ablation
+    [A1-b] LGBM + Hand-crafted + MiniRocket PCA=50 (full)
+============================================================
+    Fold 1  F1 = 0.7635
+    Fold 2  F1 = 0.7522
+    Fold 3  F1 = 0.7376
+    Fold 4  F1 = 0.7551
+    Fold 5  F1 = 0.7502
+    LGBM OOF F1 = 0.7523
+  >> RESULT  [A1_MiniRocket]  w/ MiniRocket PCA=50  OOF F1 = 0.7523  feat_dim=413
+
+============================================================
+A2: GCN Branch Contribution
+    [A2-a] LGBM only (full features, no GCN)
+============================================================
+    Fold 1  F1 = 0.7635
+    Fold 2  F1 = 0.7522
+    Fold 3  F1 = 0.7376
+    Fold 4  F1 = 0.7551
+    Fold 5  F1 = 0.7502
+    LGBM OOF F1 = 0.7523
+  >> RESULT  [A2_GCN_contribution]  LGBM only  OOF F1 = 0.7523  
+
+============================================================
+A2: GCN Branch Contribution
+    [A2-b] GCN only (Temporal GCN, full config)
+============================================================
+    Fold 1  best val F1 = 0.7457
+    Fold 2  best val F1 = 0.7479
+    Fold 3  best val F1 = 0.7488
+    Fold 4  best val F1 = 0.7526
+    Fold 5  best val F1 = 0.7731
+    GCN OOF F1 = 0.7537  (fold avg = 0.7536)
+  >> RESULT  [A2_GCN_contribution]  GCN only  OOF F1 = 0.7537  
+
+============================================================
+A2: GCN Branch Contribution
+    [A2-c] LGBM + GCN Ensemble (best blend weight)
+============================================================
+    Best blend weight: LGBM=0.40, GCN=0.60
+  >> RESULT  [A2_GCN_contribution]  LGBM+GCN (w=0.40)  OOF F1 = 0.7943  
+
+============================================================
+A3: Graph Readout — Attention Pooling vs. Mean Pooling
+    [A3-a] Mean Pooling
+============================================================
+    Fold 1  best val F1 = 0.7502
+    Fold 2  best val F1 = 0.7444
+    Fold 3  best val F1 = 0.7570
+    Fold 4  best val F1 = 0.7319
+    Fold 5  best val F1 = 0.7723
+    GCN OOF F1 = 0.7509  (fold avg = 0.7512)
+  >> RESULT  [A3_Pooling]  Mean Pooling  OOF F1 = 0.7509  
+
+============================================================
+A3: Graph Readout — Attention Pooling vs. Mean Pooling
+    [A3-b] Attention Pooling (full config)
+============================================================
+    Fold 1  best val F1 = 0.7374
+    Fold 2  best val F1 = 0.7410
+    Fold 3  best val F1 = 0.7432
+    Fold 4  best val F1 = 0.7403
+    Fold 5  best val F1 = 0.7690
+    GCN OOF F1 = 0.7453  (fold avg = 0.7462)
+  >> RESULT  [A3_Pooling]  Attention Pooling  OOF F1 = 0.7453  
+
+============================================================
+A4: Edge Weight Design — Decay vs. Binary
+    [A4-a] Binary temporal edges (w=1 for |i-j|<=3)
+============================================================
+    Fold 1  best val F1 = 0.7492
+    Fold 2  best val F1 = 0.7418
+    Fold 3  best val F1 = 0.7560
+    Fold 4  best val F1 = 0.7478
+    Fold 5  best val F1 = 0.7827
+    GCN OOF F1 = 0.7554  (fold avg = 0.7555)
+  >> RESULT  [A4_EdgeWeight]  Binary edges  OOF F1 = 0.7554  
+
+============================================================
+A4: Edge Weight Design — Decay vs. Binary
+    [A4-b] Exponential decay edges (exp(-|i-j|/3))
+============================================================
+    Fold 1  best val F1 = 0.7371
+    Fold 2  best val F1 = 0.7484
+    Fold 3  best val F1 = 0.7616
+    Fold 4  best val F1 = 0.7206
+    Fold 5  best val F1 = 0.7602
+    GCN OOF F1 = 0.7451  (fold avg = 0.7456)
+  >> RESULT  [A4_EdgeWeight]  Decay edges (TAU=3)  OOF F1 = 0.7451  
+
+============================================================
+A5: Edge Type — Temporal only vs. Temporal + Similarity
+    [A5-a] Temporal edges only (no cosine sim edges)
+============================================================
+    Fold 1  best val F1 = 0.7451
+    Fold 2  best val F1 = 0.7473
+    Fold 3  best val F1 = 0.7529
+    Fold 4  best val F1 = 0.7515
+    Fold 5  best val F1 = 0.7655
+    GCN OOF F1 = 0.7520  (fold avg = 0.7525)
+  >> RESULT  [A5_EdgeType]  Temporal only  OOF F1 = 0.7520  
+
+============================================================
+A5: Edge Type — Temporal only vs. Temporal + Similarity
+    [A5-b] Temporal + Similarity edges (full config)
+============================================================
+    Fold 1  best val F1 = 0.7429
+    Fold 2  best val F1 = 0.7380
+    Fold 3  best val F1 = 0.7360
+    Fold 4  best val F1 = 0.7308
+    Fold 5  best val F1 = 0.7676
+    GCN OOF F1 = 0.7429  (fold avg = 0.7431)
+  >> RESULT  [A5_EdgeType]  Temporal + Sim (Top-5)  OOF F1 = 0.7429  
+
+============================================================
+A6: GCN Depth — 1-layer GCN
+============================================================
+    Fold 1  best val F1 = 0.7650
+    Fold 2  best val F1 = 0.7308
+    Fold 3  best val F1 = 0.7388
+    Fold 4  best val F1 = 0.7464
+    Fold 5  best val F1 = 0.7642
+    GCN OOF F1 = 0.7485  (fold avg = 0.7490)
+  >> RESULT  [A6_GCN_depth]  1-layer GCN  OOF F1 = 0.7485  
+
+============================================================
+A6: GCN Depth — 2-layer GCN
+============================================================
+    Fold 1  best val F1 = 0.7481
+    Fold 2  best val F1 = 0.7411
+    Fold 3  best val F1 = 0.7399
+    Fold 4  best val F1 = 0.7394
+    Fold 5  best val F1 = 0.7608
+    GCN OOF F1 = 0.7455  (fold avg = 0.7459)
+  >> RESULT  [A6_GCN_depth]  2-layer GCN  OOF F1 = 0.7455  
+
+============================================================
+A6: GCN Depth — 3-layer GCN
+============================================================
+    Fold 1  best val F1 = 0.7434
+    Fold 2  best val F1 = 0.7419
+    Fold 3  best val F1 = 0.7427
+    Fold 4  best val F1 = 0.7599
+    Fold 5  best val F1 = 0.7789
+    GCN OOF F1 = 0.7532  (fold avg = 0.7534)
+  >> RESULT  [A6_GCN_depth]  3-layer GCN  OOF F1 = 0.7532  
+
+============================================================
+ABLATION SUMMARY
+============================================================
+           ablation                variant  oof_f1         note
+      A1_MiniRocket         w/o MiniRocket  0.7491 feat_dim=363
+      A1_MiniRocket   w/ MiniRocket PCA=50  0.7523 feat_dim=413
+A2_GCN_contribution              LGBM only  0.7523             
+A2_GCN_contribution               GCN only  0.7537             
+A2_GCN_contribution      LGBM+GCN (w=0.40)  0.7943             
+         A3_Pooling           Mean Pooling  0.7509             
+         A3_Pooling      Attention Pooling  0.7453             
+      A4_EdgeWeight           Binary edges  0.7554             
+      A4_EdgeWeight    Decay edges (TAU=3)  0.7451             
+        A5_EdgeType          Temporal only  0.7520             
+        A5_EdgeType Temporal + Sim (Top-5)  0.7429             
+       A6_GCN_depth            1-layer GCN  0.7485             
+       A6_GCN_depth            2-layer GCN  0.7455             
+       A6_GCN_depth            3-layer GCN  0.7532             
+
+Saved summary → ablation_summary.csv
+Saved full log → ablation_results.log
+============================================================

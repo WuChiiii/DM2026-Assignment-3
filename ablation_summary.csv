@@ -1,0 +1,15 @@
+ablation,variant,oof_f1,note
+A1_MiniRocket,w/o MiniRocket,0.7491,feat_dim=363
+A1_MiniRocket,w/ MiniRocket PCA=50,0.7523,feat_dim=413
+A2_GCN_contribution,LGBM only,0.7523,
+A2_GCN_contribution,GCN only,0.7537,
+A2_GCN_contribution,LGBM+GCN (w=0.40),0.7943,
+A3_Pooling,Mean Pooling,0.7509,
+A3_Pooling,Attention Pooling,0.7453,
+A4_EdgeWeight,Binary edges,0.7554,
+A4_EdgeWeight,Decay edges (TAU=3),0.7451,
+A5_EdgeType,Temporal only,0.752,
+A5_EdgeType,Temporal + Sim (Top-5),0.7429,
+A6_GCN_depth,1-layer GCN,0.7485,
+A6_GCN_depth,2-layer GCN,0.7455,
+A6_GCN_depth,3-layer GCN,0.7532,
